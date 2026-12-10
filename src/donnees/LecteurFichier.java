@@ -145,7 +145,7 @@ public class LecteurFichier {
 
     /** id;nom;origine;destination;longueurM;type;attenteSec;sens;etat;ouverture;fermeture[;capaciteSkieursH] */
     private void lireRemontee(String[] col) throws DonneesInvalidesException {
-        if (col.length != 11 && col.length != 12) {
+        if (col.length != 11) {
             throw erreur("11 colonnes attendues, " + col.length + " trouvées");
         }
         verifierIdUnique(col[0]);
