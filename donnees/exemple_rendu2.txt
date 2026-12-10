@@ -1,0 +1,55 @@
+# SnowRide - format domaine v1
+# Domaine d'exemple du rendu 2 (6 points, 11 liaisons)
+@DOMAINE
+cle;valeur
+nom;Domaine d'exemple
+station;Station du rendu 2
+
+@PARAMETRES
+cle;valeur
+vitesse.VERTE;4.0
+vitesse.BLEUE;5.0
+vitesse.ROUGE;6.0
+vitesse.NOIRE;5.0
+vitesse.TELESKI;3.0
+vitesse.TELESIEGE_FIXE;2.3
+vitesse.TELESIEGE_DEBRAYABLE;5.0
+vitesse.TELECABINE;6.0
+
+@ZONES
+id;nom
+ZN_CRETES;Crêtes
+ZN_COL;Col et chalet
+ZN_LACS;Lacs
+ZN_BASE;Front de neige
+
+@POINTS
+id;nom;altitudeM;zone;type
+PT_SOMMET;Sommet Paris Saint-Germain;2800;ZN_CRETES;SOMMET
+PT_COL;Col des Princes;2500;ZN_COL;CARREFOUR
+PT_CRAZY;Lac Crazy Groove;2250;ZN_LACS;CARREFOUR
+PT_CHALET;Chalet Shifty Shaft;2100;ZN_COL;REFUGE
+PT_SLUSHY;Lac Slushy Puppy;2000;ZN_LACS;BAS_DE_PISTE
+PT_FRONT;Front de neige;1850;ZN_BASE;FRONT_DE_NEIGE
+
+@PISTES
+id;nom;origine;destination;longueurM;niveau;etat
+PS_ROUGE;Rouge;PT_SOMMET;PT_CRAZY;1440;ROUGE;OUVERT
+PS_BLEUE1;Bleue 1;PT_SOMMET;PT_CRAZY;1500;BLEUE;OUVERT
+PS_NOIRE;Noire;PT_SOMMET;PT_COL;900;NOIRE;OUVERT
+PS_BLEUE2;Bleue 2;PT_COL;PT_CHALET;1500;BLEUE;OUVERT
+PS_VERTE1;Verte 1;PT_CHALET;PT_FRONT;1440;VERTE;OUVERT
+PS_BLEUE3;Bleue 3;PT_CRAZY;PT_SLUSHY;1200;BLEUE;OUVERT
+PS_VERTE2;Verte 2;PT_CRAZY;PT_FRONT;1920;VERTE;OUVERT
+PS_VERTE3;Verte 3;PT_SLUSHY;PT_FRONT;720;VERTE;OUVERT
+
+@REMONTEES
+id;nom;origine;destination;longueurM;type;attenteSec;sens;etat;ouverture;fermeture
+RM_TSD;TSD Ligue des Champions;PT_FRONT;PT_SOMMET;1900;TELESIEGE_DEBRAYABLE;40;MONTEE;OUVERT;;
+RM_TELECABINE;Télécabine Bisou Express;PT_FRONT;PT_COL;1560;TELECABINE;100;MONTEE;OUVERT;;
+RM_TELESKI;Téléski Piou-Piou;PT_FRONT;PT_CRAZY;900;TELESKI;0;MONTEE;OUVERT;;
+
+@SERVICES
+id;nom;point;type;etat
+SV_CHALET;Restaurant du chalet;PT_CHALET;RESTAURANT;OUVERT
+SV_WC_FRONT;Sanitaires du front de neige;PT_FRONT;SANITAIRES;OUVERT
