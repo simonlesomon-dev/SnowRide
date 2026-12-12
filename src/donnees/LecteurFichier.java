@@ -13,10 +13,7 @@ import modele.domaine.Piste;
 import modele.domaine.Point;
 import modele.domaine.Remontee;
 
-/**
- * Lit un fichier texte de domaine skiable et construit le graphe.
- * Format : sections @NOM, puis une ligne de titres, puis une ligne par objet, colonnes séparées par « ; ».
- */
+// format :sections @NOM, puis une ligne de titres, puis une ligne par objet, colonnes séparées par « ; ».
 public class LecteurFichier {
 
     /** Les 7 sections obligatoires du fichier. */

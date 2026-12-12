@@ -8,31 +8,17 @@ import modele.domaine.Liaison;
 import modele.domaine.Point;
 import modele.domaine.Remontee;
 
-/**
- * Nouveau besoin du rendu 4 : combien de skieurs par heure peuvent aller d'un point à un autre ?
- * Ford-Fulkerson (chapitre 7) : tant qu'il existe un chemin où il reste de la place
- * (chemin augmentant, trouvé par un BFS), on envoie dessus autant de skieurs que son maillon le plus faible.
- * Hypothèses : une remontée ouverte a la capacité de sa fiche, une piste ouverte a une capacité infinie (H26),
- * une liaison fermée a une capacité nulle.
- * Le réseau est une matrice n x n de capacités : les liaisons parallèles s'additionnent dans la même case.
- * Complexité : O(n² x valeur du flot) au pire ; avec un BFS, O(n x m²) (Edmonds-Karp).
- */
+//Complexité : O(n² x valeur du flot) au pire ; avec un BFS, O(n x m²) (Edmonds-Karp).
 public class FlotMaximum {
 
-    private static final int INFINI = 1000000;   //assez grand pour ne jamais limiter, sans debordement
+    private static final int INFINI = 1000000;//assez grand pour ne jamais limiter, sans debordement
 
-    private int valeur;                                    //nombre max de skieurs par heure
-    private ArrayList<Remontee> goulots = new ArrayList<>();   //remontees de la coupe minimale
+    private int valeur;//nombre max de skieurs par heure
+    private ArrayList<Remontee> goulots = new ArrayList<>();//remontees de la coupe minimale
 
     public int getValeur() { return valeur; }
     public ArrayList<Remontee> getGoulots() { return goulots; }
 
-    /**
-     * @param domaine le graphe
-     * @param source  point de départ des skieurs (en général le front de neige)
-     * @param puits   point que les skieurs veulent atteindre
-     * @return le résultat : valeur du flot et goulots d'étranglement
-     */
     public static FlotMaximum calculer(DomaineSkiable domaine, Point source, Point puits) {
         int n = domaine.nbPoints();
         int s = source.getNumero();
@@ -51,16 +37,16 @@ public class FlotMaximum {
             }
         }
 
-        //2. tant qu il existe un chemin augmentant, on augmente le flot
+        //tant qu il existe un chemin augmentant, on augmente le flot
         FlotMaximum resultat = new FlotMaximum();
         int[] parent = new int[n];
         while (cheminAugmentant(reste, s, t, parent)) {
-            //2a. le maillon le plus faible du chemin
+            //le maillon le plus faible du chemin
             int ajout = INFINI;
             for (int v = t; v != s; v = parent[v]) {
                 ajout = Math.min(ajout, reste[parent[v]][v]);
             }
-            if (ajout >= INFINI) {   //chemin uniquement fait de pistes : pas de limite
+            if (ajout >= INFINI) {//chemin uniquement fait de pistes : pas de limite
                 resultat.valeur = INFINI;
                 return resultat;
             }
@@ -85,12 +71,12 @@ public class FlotMaximum {
         return resultat;
     }
 
-    /** BFS dans le graphe résiduel : true si on peut aller de s à t en passant par des cases > 0. */
+///BFS pour trouver un chemin augmentant, en remplissant parent[] pour reconstruire le chemin.
     private static boolean cheminAugmentant(int[][] reste, int s, int t, int[] parent) {
         return cheminAugmentant(reste, s, t, parent, new boolean[reste.length]);
     }
 
-    /** Même BFS, qui remplit aussi atteint[] (sert pour la coupe minimale). */
+//BFS pour trouver un chemin augmentant, en remplissant parent[] pour reconstruire le chemin.
     private static boolean cheminAugmentant(int[][] reste, int s, int t, int[] parent, boolean[] atteint) {
         LinkedList<Integer> file = new LinkedList<>();
         atteint[s] = true;

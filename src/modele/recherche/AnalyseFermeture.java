@@ -5,19 +5,8 @@ import modele.domaine.Equipement.Etat;
 import modele.domaine.Liaison;
 import modele.domaine.Point;
 
-/**
- * Conséquences de la fermeture d'une liaison sur l'accessibilité du domaine (F4).
- * On compare 4 parcours : BFS et DFS avant la fermeture, BFS et DFS après.
- */
 public class AnalyseFermeture {
 
-    /**
-     * Simule la fermeture : la liaison est fermée le temps du calcul, puis remise dans son état.
-     * @param domaine  le graphe
-     * @param aFermer  la liaison dont on étudie la fermeture
-     * @param ref      point de référence, en général le front de neige
-     * @return les points devenus inaccessibles et ceux devenus sans retour
-     */
     public static RapportFermeture analyser(DomaineSkiable domaine, Liaison aFermer, Point ref) {
         //avant la fermeture
         boolean[] allerAvant = Atteignabilite.descendants(domaine, ref);

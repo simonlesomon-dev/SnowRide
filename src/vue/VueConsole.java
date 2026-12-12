@@ -12,18 +12,12 @@ import modele.recherche.Itineraire;
 import modele.recherche.RapportFermeture;
 import modele.recherche.Saturation;
 
-/**
- * La vue (MVC) : tout ce qui s'affiche et tout ce qui se tape au clavier.
- * Aucune classe du modèle ne la connaît : on peut la remplacer par une interface graphique
- * sans toucher au modèle.
- */
+
 public class VueConsole {
 
     private Scanner clavier = new Scanner(System.in);
-
-    // ---------- saisies ----------
-
-    /** Affiche un menu et redemande tant que la réponse n'est pas un numéro valide. */
+//saisies
+//ici affichage de menus, lecture de choix, lecture de texte, lecture d'entier, lecture de point ou liaison dans une liste
     public int choisir(String titre, String[] options) {
         System.out.println("\n=== " + titre + " ===");
         for (int i = 0; i < options.length; i++) {
@@ -33,7 +27,6 @@ public class VueConsole {
         return lireEntier("Votre choix : ", 0, options.length);
     }
 
-    /** Lit un entier entre min et max ; une lettre ou une ligne vide ne fait pas planter le programme. */
     public int lireEntier(String question, int min, int max) {
         while (true) {
             System.out.print(question);
@@ -53,7 +46,6 @@ public class VueConsole {
         return clavier.nextLine().trim();
     }
 
-    /** Fait choisir un point dans la liste ; renvoie null si l'usager tape 0. */
     public Point choisirPoint(String question, ArrayList<Point> points) {
         System.out.println(question);
         for (int i = 0; i < points.size(); i++) {
@@ -63,7 +55,6 @@ public class VueConsole {
         return n == 0 ? null : points.get(n - 1);
     }
 
-    /** Fait choisir une liaison dans la liste ; renvoie null si l'usager tape 0. */
     public Liaison choisirLiaison(String question, ArrayList<? extends Liaison> liaisons) {
         System.out.println(question);
         for (int i = 0; i < liaisons.size(); i++) {
@@ -80,8 +71,6 @@ public class VueConsole {
         for (int i = 0; i < niveaux.length; i++) System.out.println("  " + (i + 1) + ". " + niveaux[i]);
         return niveaux[lireEntier("Votre choix : ", 1, niveaux.length) - 1];
     }
-
-    // ---------- affichages ----------
 
     public void afficherMessage(String message) {
         System.out.println(message);

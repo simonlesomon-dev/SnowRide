@@ -9,13 +9,10 @@ import modele.domaine.Equipement.Etat;
 import modele.domaine.Liaison;
 import modele.domaine.Remontee;
 
-/**
- * Actions du gestionnaire sur le domaine (UC2) : ouvrir, fermer, changer une capacité.
- * Chaque changement est noté dans un journal.
- */
+
 public class GestionDomaine {
 
-    private static final String MOT_DE_PASSE = "snowride";   //hypothese : un seul mot de passe gestionnaire
+    private static final String MOT_DE_PASSE = "PSG";
 
     private DomaineSkiable domaine;
     private ArrayList<String> journal = new ArrayList<>();
@@ -24,15 +21,10 @@ public class GestionDomaine {
         this.domaine = domaine;
     }
 
-    /** @return true si le mot de passe est le bon */
     public boolean authentifier(String motDePasse) {
         return MOT_DE_PASSE.equals(motDePasse);
     }
 
-    /**
-     * Ouvre ou ferme une liaison et le note dans le journal.
-     * @return false si la liaison était déjà dans cet état (rien n'est noté)
-     */
     public boolean changerEtat(Liaison l, Etat nouvelEtat, String motif) {
         if (l.getEtat() == nouvelEtat) return false;
         noter(l.getNom() + " : " + l.getEtat() + " -> " + nouvelEtat + " (" + motif + ")");
@@ -40,10 +32,6 @@ public class GestionDomaine {
         return true;
     }
 
-    /**
-     * Change la capacité d'une remontée (stratégies : augmenter, remplacer ; doubler = capacité x 2).
-     * @throws IllegalArgumentException si la capacité n'est pas positive
-     */
     public void changerCapacite(Remontee r, int capacite) {
         if (capacite <= 0) throw new IllegalArgumentException("la capacité doit être > 0");
         noter(r.getNom() + " : capacité " + r.getCapaciteSkieursH() + " -> " + capacite + " skieurs/h");
@@ -55,6 +43,10 @@ public class GestionDomaine {
         journal.add(date + "  " + texte);
     }
 
-    public DomaineSkiable getDomaine() { return domaine; }
-    public ArrayList<String> getJournal() { return journal; }
+    public DomaineSkiable getDomaine() { 
+        return domaine; 
+        }
+    public ArrayList<String> getJournal() { 
+        return journal; 
+        }
 }
